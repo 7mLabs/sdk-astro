@@ -2767,7 +2767,24 @@
           ]
         },
         "turnedHouse": {
-          "$ref": "urn:7mlabs:astrology:horary-request:1.0#/$defs/turn"
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "baseHouse",
+            "relativeHouse"
+          ],
+          "properties": {
+            "baseHouse": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 12
+            },
+            "relativeHouse": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 12
+            }
+          }
         }
       },
       "else": {

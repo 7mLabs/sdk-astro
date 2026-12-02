@@ -35,3 +35,8 @@ calculate({ ...request, ruleset: 'future-method' });
 calculate({ operation: 'natal', utc: moment.utc, location: moment.location, houseSystem: 'regiomontanus' });
 // @ts-expect-error The caller must select the house of the question.
 calculate({ operation: 'horary', moment });
+
+const evidence = calculate({ ...request, ruleset: 'lilly-1647-v1', turnedHouse: { baseHouse: 7, relativeHouse: 2 } }).data.lillyEvidence;
+const turnedRuler: HoraryBodyId | undefined = evidence?.turnedHouse?.significator.rulerBodyId;
+const mutual: boolean | undefined = evidence?.receptions[0]?.mutual;
+void [turnedRuler, mutual];

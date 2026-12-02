@@ -409,7 +409,7 @@
     },
     {
       "path": "schemas/calculate-from-local.schema.json",
-      "sha256": "d912af7f8e46d0c2230de5840e0e5933eaaf573e9a340b45894a8124f9cd56f2"
+      "sha256": "8bc2690ae47075c0f56fda75a903914a372ae49c90218d3067d865553a4fa3cf"
     },
     {
       "path": "schemas/composite-request.schema.json",
@@ -525,11 +525,11 @@
     },
     {
       "path": "tests/services/horary-types.ts",
-      "sha256": "70a35bb9513fb5b862d0288449ef096c0be23f074012a3c684ba8c860e8f0acd"
+      "sha256": "13369f67eb3fa2dc0fa75013782881766396c2d71e869426203c5ee0ceb30276"
     },
     {
       "path": "tests/services/horary.cjs",
-      "sha256": "970285120bf9a7b10b031c062046bee6edc52f329228d01156632c1a1ce56bcf"
+      "sha256": "4376d59cb9d460288771987d28a0888b727c3daff9d23f25b0e6fe11873e21b0"
     },
     {
       "path": "tests/services/payload-metadata.cjs",

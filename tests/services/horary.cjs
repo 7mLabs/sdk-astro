@@ -102,7 +102,6 @@ for (const patch of [{ruleset: 'unknown'}, {quesitedHouse: 0}, {quesitedHouse: 1
   check('horary-response', failure);
   assert.equal(failure.errors[0].code, 'INVALID_INPUT');
 }
-console.log('Horary: rulesets, local time, lunar contacts, polar Regiomontanus models and schemas passed');
 
 // Same instant and roles as the public 1.3.0 Lilly example.
 const money = require('../../examples/horary-lilly-partner-money.json');
@@ -146,3 +145,4 @@ for (const bad of [
   check('horary-request',bad,false);
   assert.equal(JSON.parse(sdk.calculateJson(JSON.stringify(bad))).errors[0].code,'INVALID_INPUT');
 }
+console.log('Horary schemas, time, lunar contacts, dignities, directional reception and turned houses passed');
