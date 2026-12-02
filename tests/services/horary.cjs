@@ -103,3 +103,46 @@ for (const patch of [{ruleset: 'unknown'}, {quesitedHouse: 0}, {quesitedHouse: 1
   assert.equal(failure.errors[0].code, 'INVALID_INPUT');
 }
 console.log('Horary: rulesets, local time, lunar contacts, polar Regiomontanus models and schemas passed');
+
+// Same instant and roles as the public 1.3.0 Lilly example.
+const money = require('../../examples/horary-lilly-partner-money.json');
+check('horary-request', money);
+const result = sdk.calculate(money);
+check('horary-response', result);
+const evidence = result.data.lillyEvidence;
+assert.equal(evidence.sect, 'day');
+assert.ok(evidence.sunAltitudeDegrees > 57 && evidence.sunAltitudeDegrees < 59);
+assert.equal(evidence.turnedHouse.significator.houseNumber, 8);
+assert.equal(evidence.turnedHouse.significator.rulerBodyId, 'mercury');
+assert.deepEqual(evidence.turnedHouse.sharedRulerWith, []);
+assert.equal(evidence.dignities.find(p => p.bodyId === 'saturn').fall, true);
+assert.deepEqual(evidence.dignities.find(p => p.bodyId === 'venus').ownDignities, ['domicile']);
+const reception = (host, guest) => evidence.receptions.find(r => r.receiverBodyId === host && r.receivedBodyId === guest);
+assert.deepEqual(reception('saturn', 'sun').grounds, ['term']);
+assert.deepEqual(reception('sun', 'saturn').grounds, ['exaltation','triplicity']);
+assert.equal(reception('saturn', 'sun').mutual, true);
+assert.equal(reception('sun', 'jupiter').mutual, false);
+assert.equal(reception('jupiter', 'sun'), undefined);
+assert.ok(evidence.receptions.every(r => r.receiverBodyId !== r.receivedBodyId));
+assert.equal(lilly.data.lillyEvidence.turnedHouse, null);
+assert.equal(legacy.data.lillyEvidence, undefined);
+const night = sdk.calculate({...money, moment:{...money.moment, utc:{...money.moment.utc, hour:16}}});
+assert.equal(night.data.lillyEvidence.sect, 'night');
+for (const d of night.data.lillyEvidence.dignities) {
+  const signs = ['Aries','Taurus','Gemini','Cancer','Leo','Virgo','Libra','Scorpio','Sagittarius','Capricorn','Aquarius','Pisces'];
+  assert.equal(d.rulers.triplicity, ['jupiter','moon','mercury','mars'][signs.indexOf(d.sign)%4]);
+}
+const wrapped = sdk.calculate({...money, quesitedHouse:1, turnedHouse:{baseHouse:12,relativeHouse:2}});
+assert.deepEqual(wrapped.data.lillyEvidence.turnedHouse.sharedRulerWith,['querent','quesited']);
+assert.equal(wrapped.data.lillyEvidence.turnedHouse.significator.houseNumber,1);
+const localMoney = {...localLilly, turnedHouse:money.turnedHouse};
+check('calculate-from-local',localMoney);
+assert.deepEqual(sdk.calculateFromLocal(localMoney).data,result.data);
+for (const bad of [
+  {...money,ruleset:'western-traditional-v1'}, {...money,turnedHouse:null},
+  {...money,turnedHouse:{baseHouse:0,relativeHouse:1}}, {...money,turnedHouse:{baseHouse:7,relativeHouse:13}},
+  {...money,turnedHouse:{baseHouse:7,relativeHouse:2.5}},
+]) {
+  check('horary-request',bad,false);
+  assert.equal(JSON.parse(sdk.calculateJson(JSON.stringify(bad))).errors[0].code,'INVALID_INPUT');
+}

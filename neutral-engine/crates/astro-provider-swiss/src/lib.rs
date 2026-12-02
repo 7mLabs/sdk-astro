@@ -25,6 +25,15 @@ extern "C" {
         pos: *mut c_double,
         err: *mut c_char,
     ) -> c_int;
+    fn swe_azalt(
+        jd: c_double,
+        flag: c_int,
+        geo: *mut c_double,
+        pressure: c_double,
+        temperature: c_double,
+        position: *mut c_double,
+        horizontal: *mut c_double,
+    );
     fn swe_houses_ex(
         jd: c_double,
         flags: c_int,
@@ -198,6 +207,33 @@ impl EphemerisSession {
         let guard = PROVIDER.lock().map_err(|_| "Provider lock is poisoned")?;
         reset_provider();
         Ok(Self { _guard: guard })
+    }
+
+    /// Geocentric solar centre relative to the true local horizon (no refraction).
+    pub fn solar_altitude(
+        &mut self,
+        jd: f64,
+        latitude: f64,
+        longitude: f64,
+    ) -> Result<f64, String> {
+        let mut sun = self.positions(jd, &[0])?[0];
+        let mut geo = [longitude, latitude, 0.0];
+        let mut horizontal = [0.0; 3];
+        unsafe {
+            swe_azalt(
+                jd,
+                0,
+                geo.as_mut_ptr(),
+                0.0,
+                0.0,
+                sun.as_mut_ptr(),
+                horizontal.as_mut_ptr(),
+            );
+        }
+        if !horizontal[1].is_finite() {
+            return Err("Non-finite solar altitude".into());
+        }
+        Ok(horizontal[1])
     }
 
     /// UTC is validated by the engine; returned order is TT, UT1.

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.0
+
+Horary Lilly adds seven-body essential dignities, directed reception and inclusive turned houses. [Worked 1.3.0 comparison and conventions](docs/release-1.4.0.md).
+
 ## 1.3.0 — Transit Range
 
 - Opt in with `includeTransitRange` to resolve natal house crossings, stationary touches, full orb windows and groups with domain evidence. Forecast also accepts a fixed-offset civil date range of 1–366 days. [Integration example](docs/release-1.3.0.md)

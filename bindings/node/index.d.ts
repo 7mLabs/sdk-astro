@@ -165,6 +165,8 @@ export interface HoraryRequest {
   operation: 'horary'; moment: HoraryMoment; quesitedHouse: HoraryHouseNumber;
   /** Omission selects western-traditional-v1. */
   ruleset?: HoraryRuleset;
+  /** Lilly only. Count relativeHouse inclusively from baseHouse. */
+  turnedHouse?: { baseHouse: HoraryHouseNumber; relativeHouse: HoraryHouseNumber };
 }
 export interface HorarySignificator {
   houseNumber: HoraryHouseNumber; cuspLongitude: number; cuspSign: string; rulerBodyId: HoraryBodyId;
@@ -180,6 +182,18 @@ export type HoraryMoonCourse = {
   | { isVoidOfCourse: true; nextAspect: null }
   | { isVoidOfCourse: false; nextAspect: HoraryLunarContact }
 );
+export type LillyDignity = 'domicile' | 'exaltation' | 'triplicity' | 'term' | 'face';
+export interface LillyEvidence {
+  sect: 'day' | 'night';
+  sunAltitudeDegrees: number;
+  dignities: Array<{
+    bodyId: HoraryBodyId; sign: string; degreeInSign: number;
+    rulers: Record<Exclude<LillyDignity, 'exaltation'>, HoraryBodyId> & { exaltation: HoraryBodyId | null };
+    ownDignities: LillyDignity[]; detriment: boolean; fall: boolean;
+  }>;
+  receptions: Array<{ receiverBodyId: HoraryBodyId; receivedBodyId: HoraryBodyId; grounds: LillyDignity[]; mutual: boolean }>;
+  turnedHouse: null | { baseHouse: HoraryHouseNumber; relativeHouse: HoraryHouseNumber; significator: HorarySignificator; sharedRulerWith: Array<'querent' | 'quesited'> };
+}
 export interface HoraryResult extends Omit<Result, 'calculation' | 'data'> {
   calculation: Omit<BasicNatalCalculation, 'scope' | 'houseSystem'> & {
     operation: 'horary'; scope: 'horary-indicators'; chartKind: 'horary'; houseSystem: HoraryHouseSystem;
@@ -193,6 +207,7 @@ export interface HoraryResult extends Omit<Result, 'calculation' | 'data'> {
     };
     significators: { querent: HorarySignificator; quesited: HorarySignificator; moonBodyId: 'moon' };
     voidOfCourseMoon: HoraryMoonCourse;
+    lillyEvidence?: LillyEvidence;
   };
 }
 /** Fixed civil UTC offset; no IANA timezone conversion or DST inference. */

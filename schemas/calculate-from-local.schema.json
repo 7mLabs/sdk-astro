@@ -2765,6 +2765,14 @@
               "$ref": "urn:7mlabs:astrology:local-natal-request:1.0#/allOf/0"
             }
           ]
+        },
+        "turnedHouse": {
+          "$ref": "urn:7mlabs:astrology:horary-request:1.0#/$defs/turn"
+        }
+      },
+      "else": {
+        "properties": {
+          "turnedHouse": false
         }
       }
     }

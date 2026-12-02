@@ -1,5 +1,6 @@
 //! A question chart with explicitly versioned rules for significators and lunar aspects.
 use super::*;
+mod lilly;
 
 // The default identifies a specific edition of the rules. Callers omitting the
 // selector keep these semantics when other rulesets are introduced.
@@ -21,6 +22,8 @@ struct HoraryRequest {
     quesited_house: i32,
     #[serde(default)]
     ruleset: Ruleset,
+    #[serde(default, deserialize_with = "natal::present")]
+    turned_house: Option<lilly::Turn>,
 }
 
 const CLASSICAL_BODIES: [&str; 7] = [
@@ -76,6 +79,13 @@ fn calculate(request: &HoraryRequest) -> Result<Value, (&'static str, String)> {
     }
     let system = natal::validate_horary_moment(&request.moment).map_err(invalid)?;
     let lilly = request.ruleset == Ruleset::Lilly1647V1;
+    if let Some(turn) = &request.turned_house {
+        if !lilly || !turn.valid() {
+            return Err(invalid(
+                "turnedHouse requires lilly-1647-v1 and baseHouse/relativeHouse in 1..12".into(),
+            ));
+        }
+    }
     if lilly && system != b'R' {
         return Err(invalid(
             "lilly-1647-v1 requires regiomontanus houses".into(),
@@ -144,15 +154,33 @@ fn calculate(request: &HoraryRequest) -> Result<Value, (&'static str, String)> {
     calculation["rulesetVersion"] = json!(1);
     calculation["rulership"] = json!("traditional");
     calculation["bodyIds"] = json!(CLASSICAL_BODIES);
+    let mut data = json!({
+        "significators":{"querent":querent,"quesited":quesited,"moonBodyId":"moon"},
+        "voidOfCourseMoon":moon,
+    });
+    if lilly {
+        let location = &chart["location"];
+        let altitude = astro_provider_swiss::EphemerisSession::new()
+            .map_err(failed)?
+            .solar_altitude(
+                jd,
+                location["latitude"].as_f64().unwrap(),
+                location["longitude"].as_f64().unwrap(),
+            )
+            .map_err(failed)?;
+        data["lillyEvidence"] = lilly::evidence(
+            &chart,
+            altitude,
+            request.turned_house.as_ref(),
+            request.quesited_house as usize,
+        );
+    }
+    data["chart"] = chart;
     Ok(json!({
         "schemaVersion": "1.0",
         "engineVersion": VERSION,
         "calculation": calculation,
-        "data": {
-            "chart": chart,
-            "significators": {"querent":querent,"quesited":quesited,"moonBodyId":"moon"},
-            "voidOfCourseMoon": moon,
-        },
+        "data": data,
         "warnings": ["Swiss built-in leap seconds and Delta T model the relation between UTC and Earth rotation."],
         "errors": [],
     }))

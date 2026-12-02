@@ -1,6 +1,8 @@
 <a href="../README.md"><img src="assets/readme/logo-7mlabs.png" width="180" alt="7mlabs"></a>
 
-# Tài liệu Astro SDK 1.3.0
+# Tài liệu Astro SDK 1.4.0
+
+[Horary Lilly và ví dụ so với 1.3.0](release-1.4.0.md)
 
 [Transit Range và ví dụ tích hợp](release-1.3.0.md)
 

@@ -19,13 +19,14 @@
       "required": ["calculation"],
       "if": { "properties": { "calculation": { "type": "object", "properties": { "ruleset": { "const": "lilly-1647-v1" } } } } },
       "then": { "properties": { "data": { "type": "object", "properties": { "voidOfCourseMoon": { "type": "object", "required": ["hasSeparatingContact"], "properties": { "method": { "const": "inOrbLunarContinuity" }, "hasSeparatingContact": { "type": "boolean" } } } } } } },
-      "else": { "properties": { "data": { "type": "object", "properties": { "voidOfCourseMoon": { "type": "object", "properties": { "method": { "const": "exactMajorAspectBeforeNextSignIngress" } } } } } } },
+      "else": { "properties": { "data": { "type": "object", "properties": { "lillyEvidence":false, "voidOfCourseMoon": { "type": "object", "properties": { "method": { "const": "exactMajorAspectBeforeNextSignIngress" } } } } } } },
       "properties": {
         "calculation": { "$ref": "#/$defs/calculation" },
         "data": {
           "type": "object",
           "required": ["chart", "significators", "voidOfCourseMoon"],
           "properties": {
+            "lillyEvidence": { "$ref":"#/$defs/lillyEvidence" },
             "chart": { "$ref": "#/$defs/chart" },
             "significators": {
               "type": "object",
@@ -51,6 +52,10 @@
     }
   ],
   "$defs": {
+    "dignity": {"type": "object", "required": ["bodyId", "sign", "degreeInSign", "rulers", "ownDignities", "detriment", "fall"], "properties": {"bodyId": {"$ref": "#/$defs/classicalBody"}, "sign": {"$ref": "#/$defs/sign"}, "degreeInSign": {"type": "number", "minimum": 0, "exclusiveMaximum": 30}, "rulers": {"type": "object", "required": ["domicile", "exaltation", "triplicity", "term", "face"], "properties": {"domicile": {"$ref": "#/$defs/classicalBody"}, "exaltation": {"anyOf": [{"$ref": "#/$defs/classicalBody"}, {"type": "null"}]}, "triplicity": {"$ref": "#/$defs/classicalBody"}, "term": {"$ref": "#/$defs/classicalBody"}, "face": {"$ref": "#/$defs/classicalBody"}}}, "ownDignities": {"type": "array", "items": {"enum": ["domicile", "exaltation", "triplicity", "term", "face"]}, "uniqueItems": true, "maxItems": 5}, "detriment": {"type": "boolean"}, "fall": {"type": "boolean"}}},
+    "reception": {"type": "object", "required": ["receiverBodyId", "receivedBodyId", "grounds", "mutual"], "properties": {"receiverBodyId": {"$ref": "#/$defs/classicalBody"}, "receivedBodyId": {"$ref": "#/$defs/classicalBody"}, "grounds": {"type": "array", "items": {"enum": ["domicile", "exaltation", "triplicity", "term", "face"]}, "uniqueItems": true, "maxItems": 5, "minItems": 1}, "mutual": {"type": "boolean"}}},
+    "turnResult": {"type": "object", "required": ["baseHouse", "relativeHouse", "significator", "sharedRulerWith"], "properties": {"baseHouse": {"type": "integer", "minimum": 1, "maximum": 12}, "relativeHouse": {"type": "integer", "minimum": 1, "maximum": 12}, "significator": {"$ref": "#/$defs/significator"}, "sharedRulerWith": {"type": "array", "items": {"enum": ["querent", "quesited"]}, "uniqueItems": true, "maxItems": 2}}},
+    "lillyEvidence": {"type": "object", "required": ["sect", "sunAltitudeDegrees", "dignities", "receptions", "turnedHouse"], "properties": {"sect": {"enum": ["day", "night"]}, "sunAltitudeDegrees": {"type": "number", "minimum": -90, "maximum": 90}, "dignities": {"type": "array", "items": {"$ref": "#/$defs/dignity"}, "minItems": 7, "maxItems": 7}, "receptions": {"type": "array", "items": {"$ref": "#/$defs/reception"}, "maxItems": 42}, "turnedHouse": {"anyOf": [{"$ref": "#/$defs/turnResult"}, {"type": "null"}]}}},
     "classicalBody": { "enum": ["sun", "moon", "mercury", "venus", "mars", "jupiter", "saturn"] },
     "majorAngle": { "enum": [0, 60, 90, 120, 180] },
     "sign": { "$ref": "urn:7mlabs:astrology:natal-domains-response:1.0#/$defs/placement/properties/sign" },

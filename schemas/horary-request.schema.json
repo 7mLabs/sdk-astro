@@ -6,6 +6,7 @@
   "additionalProperties": false,
   "required": ["operation", "moment", "quesitedHouse"],
   "if": { "required": ["ruleset"], "properties": { "ruleset": { "const": "lilly-1647-v1" } } },
+  "else": { "properties": { "turnedHouse": false } },
   "then": { "properties": { "moment": { "type": "object", "properties": { "houseSystem": { "const": "regiomontanus" } } } } },
   "properties": {
     "operation": { "const": "horary" },
@@ -19,6 +20,7 @@
         "houseSystem": { "$ref": "#/$defs/houseSystem" }
       }
     },
+    "turnedHouse": { "$ref": "#/$defs/turn" },
     "quesitedHouse": {
       "description": "House of the matter asked about, selected by the caller.",
       "type": "integer", "minimum": 1, "maximum": 12
@@ -26,6 +28,7 @@
     "ruleset": { "enum": ["western-traditional-v1", "lilly-1647-v1"], "default": "western-traditional-v1" }
   },
   "$defs": {
+    "turn": { "type": "object", "additionalProperties": false, "required": ["baseHouse","relativeHouse"], "properties": { "baseHouse": {"type":"integer","minimum":1,"maximum":12}, "relativeHouse": {"type":"integer","minimum":1,"maximum":12} } },
     "houseSystem": { "enum": ["regiomontanus", "placidus", "wholeSign"], "default": "regiomontanus" }
   }
 }
