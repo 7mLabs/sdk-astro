@@ -49,5 +49,194 @@
       ],
       "future"
     ]
+  ],
+  "mechanismCases": [
+    {
+      "kind": "prohibition",
+      "utc": {
+        "year": 2026,
+        "month": 1,
+        "day": 1,
+        "hour": 12,
+        "minute": 0
+      },
+      "bodyIds": [
+        "sun",
+        "mars"
+      ],
+      "historyDays": 3,
+      "futureDays": 9,
+      "status": "exact",
+      "thirdOrTurningBodyId": "venus",
+      "trace": [
+        {
+          "type": "planetaryAspect",
+          "bodyIds": [
+            "sun",
+            "venus"
+          ],
+          "julianDayUt1": 2461047.191657
+        },
+        {
+          "type": "planetaryAspect",
+          "bodyIds": [
+            "venus",
+            "mars"
+          ],
+          "julianDayUt1": 2461048.613385
+        },
+        {
+          "type": "planetaryAspect",
+          "bodyIds": [
+            "sun",
+            "mars"
+          ],
+          "julianDayUt1": 2461049.986942
+        }
+      ]
+    },
+    {
+      "kind": "translation",
+      "utc": {
+        "year": 2026,
+        "month": 2,
+        "day": 17,
+        "hour": 12,
+        "minute": 0
+      },
+      "bodyIds": [
+        "sun",
+        "mars"
+      ],
+      "historyDays": 3,
+      "futureDays": 9,
+      "status": "separating",
+      "thirdOrTurningBodyId": "moon",
+      "trace": [
+        {
+          "type": "planetaryAspect",
+          "bodyIds": [
+            "moon",
+            "mars"
+          ],
+          "julianDayUt1": 2461088.256477
+        },
+        {
+          "type": "planetaryAspect",
+          "bodyIds": [
+            "sun",
+            "moon"
+          ],
+          "julianDayUt1": 2461089.000811
+        }
+      ]
+    },
+    {
+      "kind": "collection",
+      "utc": {
+        "year": 2026,
+        "month": 3,
+        "day": 5,
+        "hour": 12,
+        "minute": 0
+      },
+      "bodyIds": [
+        "moon",
+        "mercury"
+      ],
+      "historyDays": 3,
+      "futureDays": 9,
+      "status": "outsideOrb",
+      "thirdOrTurningBodyId": "jupiter",
+      "trace": [
+        {
+          "type": "planetaryAspect",
+          "bodyIds": [
+            "moon",
+            "jupiter"
+          ],
+          "julianDayUt1": 2461105.473829
+        },
+        {
+          "type": "planetaryAspect",
+          "bodyIds": [
+            "mercury",
+            "jupiter"
+          ],
+          "julianDayUt1": 2461108.724497
+        }
+      ]
+    },
+    {
+      "kind": "frustration",
+      "utc": {
+        "year": 2026,
+        "month": 4,
+        "day": 15,
+        "hour": 12,
+        "minute": 0
+      },
+      "bodyIds": [
+        "mercury",
+        "mars"
+      ],
+      "historyDays": 3,
+      "futureDays": 9,
+      "status": "exact",
+      "thirdOrTurningBodyId": "saturn",
+      "trace": [
+        {
+          "type": "planetaryAspect",
+          "bodyIds": [
+            "mars",
+            "saturn"
+          ],
+          "julianDayUt1": 2461150.447201
+        },
+        {
+          "type": "planetaryAspect",
+          "bodyIds": [
+            "mercury",
+            "mars"
+          ],
+          "julianDayUt1": 2461151.406076
+        }
+      ]
+    },
+    {
+      "kind": "refranation",
+      "utc": {
+        "year": 2026,
+        "month": 6,
+        "day": 21,
+        "hour": 12,
+        "minute": 0
+      },
+      "bodyIds": [
+        "mercury",
+        "jupiter"
+      ],
+      "historyDays": 3,
+      "futureDays": 9,
+      "status": "segmentEnded",
+      "thirdOrTurningBodyId": "mercury",
+      "trace": [
+        {
+          "type": "relativeStation",
+          "bodyIds": [
+            "mercury",
+            "jupiter"
+          ],
+          "julianDayUt1": 2461218.474545
+        },
+        {
+          "type": "station",
+          "bodyIds": [
+            "mercury"
+          ],
+          "julianDayUt1": 2461221.233326
+        }
+      ]
+    }
   ]
 }

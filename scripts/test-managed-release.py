@@ -146,6 +146,11 @@ try:
     assert not polar['errors'] and polar['calculation']['houseOrder']=='decreasingLongitude'
     assert polar['calculation']['houseSystem']=='regiomontanus'
     counts['horary']+=1
+    detailed=invoke('calculate',json.loads((ROOT/'examples/horary-lilly-timeline.json').read_text()))
+    evidence=detailed['data']['lillyEvidence']
+    assert evidence['timeline']['status']=='outsideOrb' and len(evidence['timeline']['events'])==6
+    assert len(evidence['accidentalDignities']['bodies'])==7
+    counts['horary']+=1
     # Exercise Davison through the actual final wheel/NuGet/npm installations.
     for variant in ['uncorrected','corrected']:
         request=json.loads((ROOT/f'examples/davison-{variant}-request.json').read_text())

@@ -8,6 +8,7 @@ from pathlib import Path
 import tomllib
 import tarfile
 import zipfile
+import xml.etree.ElementTree as ET
 from wheel_record import verify_wheel_record
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -22,6 +23,10 @@ assert set(m['files'])==expected
 for name,digest in m['files'].items():
  assert Path(name).name==name and hashlib.sha256((a.manifest.parent/name).read_bytes()).hexdigest()==digest
 with zipfile.ZipFile(a.manifest.parent/f'SevenMLabs.Astrology.{v}.nupkg') as archive:
+ spec = ET.fromstring(archive.read('SevenMLabs.Astrology.nuspec'))
+ repo = spec.find('.//{*}repository')
+ assert repo is not None and repo.get('commit') == a.commit, 'Final NuGet repository commit differs from release commit'
+ assert repo.get('url') == 'https://github.com/7mLabs/sdk-astro' and repo.get('type') == 'git'
  for name in LICENSE_COMPANIONS:
   assert archive.read(name)==(ROOT/name).read_bytes(),f'NuGet scoped license companion differs: {name}'
  assert hashlib.sha256(archive.read('lib/net10.0/SevenMLabs.Astrology.dll')).hexdigest()==m['managedAssembly']['sha256']
@@ -54,7 +59,7 @@ if a.reports:
   assert report['manifestSha256']==hashlib.sha256(a.manifest.read_bytes()).hexdigest()
   assert report['managedAssemblySha256']==m['managedAssembly']['sha256']
   assert report['nativeSha256']==m['nativeSha256'][report['rid']]
-  assert report['checks']=={'conformance':339,'time':9,'extended':2,'svg':12,'model':2,'davison':4,'horary':4}
+  assert report['checks']=={'conformance':339,'time':9,'extended':2,'svg':12,'model':2,'davison':4,'horary':5}
   key=(report['rid'],'.'.join(report['pythonVersion'].split('.')[:2]))
   assert key not in seen;seen.add(key)
   assert report['pythonInstalled'] is True

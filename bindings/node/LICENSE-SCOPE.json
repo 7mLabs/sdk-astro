@@ -533,7 +533,7 @@
     },
     {
       "path": "tests/services/horary.cjs",
-      "sha256": "59a1fa39ade219e8afedd98ddc7bcd0343655454b515b0f5045fc6fda0fcf4d1"
+      "sha256": "6c314e1c2b8752e24605e7e36a4df3d2f857be18b7f79da53e49fc89f78e0bc1"
     },
     {
       "path": "tests/services/payload-metadata.cjs",

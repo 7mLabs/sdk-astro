@@ -190,3 +190,20 @@ for (const invalid of [{}, {accidentalDignities:false}, {timeline:null},
   assert.equal(JSON.parse(sdk.calculateJson(JSON.stringify(req))).errors[0].code,'INVALID_INPUT');
 }
 console.log('Optional Lilly timeline, published lunar opposition, history and open boundaries passed');
+
+for (const sample of timelineFixture.mechanismCases) {
+  const {bodyIds, historyDays, futureDays} = sample;
+  const response = sdk.calculate({...money, moment:{...money.moment,utc:sample.utc},
+    lillyAnalysis:{timeline:{bodyIds,historyDays,futureDays}}});
+  const result = response.data.lillyEvidence.timeline;
+  assert.equal(result.status,sample.status);
+  const match = result.mechanisms.find(f => f.kind === sample.kind && f.thirdOrTurningBodyId === sample.thirdOrTurningBodyId);
+  assert.ok(match,sample.kind);
+  const trace = match.eventIds.map(id => result.events.find(event => event.id === id));
+  assert.equal(trace.length,sample.trace.length);
+  trace.forEach((e,i) => {
+    assert.equal(e.type,sample.trace[i].type);
+    assert.deepEqual(e.bodyIds,sample.trace[i].bodyIds);
+    assert.ok(Math.abs(e.julianDayUt1-sample.trace[i].julianDayUt1)*86400 < 1);
+  });
+}
