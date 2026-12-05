@@ -146,3 +146,47 @@ for (const bad of [
   assert.equal(JSON.parse(sdk.calculateJson(JSON.stringify(bad))).errors[0].code,'INVALID_INPUT');
 }
 console.log('Horary schemas, time, lunar contacts, dignities, directional reception and turned houses passed');
+
+const timelineRequest = require('../../examples/horary-lilly-timeline.json');
+const timelineFixture = require('../conformance/horary-lilly-timeline.json');
+check('horary-request', timelineRequest);
+const full = sdk.calculate(timelineRequest);
+check('horary-response', full);
+const extended = full.data.lillyEvidence;
+assert.equal(extended.timeline.status, timelineFixture.status);
+assert.deepEqual(extended.timeline.events.map(e => [e.type,e.bodyIds,e.phase]), timelineFixture.events);
+assert.equal(extended.accidentalDignities.bodies.length, 7);
+const localTimeline = {...localMoney, lillyAnalysis:timelineRequest.lillyAnalysis};
+check('calculate-from-local',localTimeline);
+assert.deepEqual(sdk.calculateFromLocal(localTimeline).data,full.data);
+assert.equal(result.data.lillyEvidence.timeline,undefined);
+assert.equal(result.data.lillyEvidence.accidentalDignities,undefined);
+function scanOn(day,hour,bodyIds,historyDays,futureDays) {
+  const moment = {...money.moment,utc:{year:2026,month:1,day,hour,minute:0}};
+  const result = sdk.calculate({...money,moment,lillyAnalysis:{timeline:{bodyIds,historyDays,futureDays}}});
+  check('horary-response',result);
+  return result.data.lillyEvidence.timeline;
+}
+const fullMoon = scanOn(2,16,['moon','sun'],1,1);
+const exact = fullMoon.events.find(e => e.id === fullMoon.segmentEventId);
+assert.equal(fullMoon.status,'exact');
+assert.equal(exact.details.angle,180);
+const usno = require('../../neutral-engine/crates/astro-core/tests/fixtures/usno-moon-phases-2026.json');
+const reference = usno.phases[0];
+const u = exact.utc;
+const expectedUtc = Date.UTC(usno.year,reference.month-1,reference.day,reference.hour,reference.minute);
+assert.ok(Math.abs(Date.UTC(u.year,u.month-1,u.day,u.hour,u.minute,u.second)-expectedUtc)<=usno.toleranceSeconds*1000);
+assert.ok(fullMoon.mechanisms.some(m => m.kind === 'direct' && m.eventIds.includes(exact.id)));
+const afterMoon = scanOn(3,11,['moon','sun'],1,1);
+assert.equal(afterMoon.status,'separating');
+assert.equal(afterMoon.events.find(e=>e.id===afterMoon.segmentEventId).phase,'history');
+assert.equal(scanOn(1,12,['venus','mars'],0,1).status,'openAtEnd');
+const query = timelineRequest.lillyAnalysis.timeline;
+for (const invalid of [{}, {accidentalDignities:false}, {timeline:null},
+  {timeline:{...query,bodyIds:['mars','mars']}},{timeline:{...query,futureDays:32}},
+  {timeline:{...query,historyDays:-1}}, {timeline:{...query,bodyIds:['venus','pluto']}}]) {
+  const req = {...money,lillyAnalysis:invalid};
+  check('horary-request',req,false);
+  assert.equal(JSON.parse(sdk.calculateJson(JSON.stringify(req))).errors[0].code,'INVALID_INPUT');
+}
+console.log('Optional Lilly timeline, published lunar opposition, history and open boundaries passed');

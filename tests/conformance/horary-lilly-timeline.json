@@ -1,0 +1,53 @@
+{
+  "status": "outsideOrb",
+  "events": [
+    [
+      "planetaryAspect",
+      [
+        "moon",
+        "mercury"
+      ],
+      "history"
+    ],
+    [
+      "planetaryAspect",
+      [
+        "moon",
+        "saturn"
+      ],
+      "future"
+    ],
+    [
+      "relativeStation",
+      [
+        "sun",
+        "mercury"
+      ],
+      "future"
+    ],
+    [
+      "planetaryAspect",
+      [
+        "moon",
+        "mercury"
+      ],
+      "future"
+    ],
+    [
+      "planetaryAspect",
+      [
+        "moon",
+        "saturn"
+      ],
+      "future"
+    ],
+    [
+      "planetaryAspect",
+      [
+        "moon",
+        "saturn"
+      ],
+      "future"
+    ]
+  ]
+}

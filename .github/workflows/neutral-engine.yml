@@ -103,6 +103,8 @@ jobs:
           cp artifacts/upgrade-compatibility.json artifacts/upgrade-compatibility-122.json
           npm install --prefix artifacts/public-baseline-130 --ignore-scripts --no-audit --no-fund @7mlabs/astrology@1.3.0
           BASELINE_ASTRO_MODULE=artifacts/public-baseline-130/node_modules/@7mlabs/astrology node scripts/check-upgrade-compatibility.cjs
+          npm install --prefix artifacts/public-baseline-140 --ignore-scripts --no-audit --no-fund @7mlabs/astrology@1.4.0
+          BASELINE_ASTRO_MODULE=artifacts/public-baseline-140/node_modules/@7mlabs/astrology node scripts/check-upgrade-compatibility.cjs
       - name: Fresh consumer installation and parity
         run: python scripts/test-packages.py
       - name: Installed time helpers and SVG service parity

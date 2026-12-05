@@ -165,6 +165,8 @@ export interface HoraryRequest {
   operation: 'horary'; moment: HoraryMoment; quesitedHouse: HoraryHouseNumber;
   /** Omission selects western-traditional-v1. */
   ruleset?: HoraryRuleset;
+  /** Optional Lilly evidence. A scan requires distinct classical bodies and explicit bounds. */
+  lillyAnalysis?: { accidentalDignities?: boolean; timeline?: { bodyIds: [HoraryBodyId, HoraryBodyId]; historyDays: number; futureDays: number } };
   /** Lilly only. Count relativeHouse inclusively from baseHouse. */
   turnedHouse?: { baseHouse: HoraryHouseNumber; relativeHouse: HoraryHouseNumber };
 }
@@ -183,7 +185,26 @@ export type HoraryMoonCourse = {
   | { isVoidOfCourse: false; nextAspect: HoraryLunarContact }
 );
 export type LillyDignity = 'domicile' | 'exaltation' | 'triplicity' | 'term' | 'face';
+export interface LillyTimeline {
+  bodyIds: [HoraryBodyId, HoraryBodyId];
+  window: Omit<NormalizedForecastPeriod, 'kind'> & { kind: 'range' };
+  questionJulianDayUt1: number;
+  status: 'outsideOrb' | 'exactAtQuestion' | 'relativeStationAtQuestion' | 'separating' | 'exact' | 'segmentEnded' | 'openAtEnd';
+  angleAtQuestion: HoraryAspectAngle | null;
+  segmentEventId: string | null;
+  events: Array<HoraryEventTime & {
+    id: string; type: 'planetaryAspect' | 'station' | 'ingress' | 'relativeStation'; bodyIds: HoraryBodyId[];
+    phase: 'history' | 'atQuestion' | 'future';
+    details: { angle?: HoraryAspectAngle; branchLongitude?: number; boundaryLongitude?: number; direction?: 'direct' | 'retrograde'; fromSign?: string; toSign?: string };
+  }>;
+  mechanisms: Array<{ kind: 'direct' | 'translation' | 'collection' | 'prohibition' | 'frustration' | 'refranation'; thirdOrTurningBodyId: HoraryBodyId | null; eventIds: string[] }>;
+}
 export interface LillyEvidence {
+  timeline?: LillyTimeline;
+  accidentalDignities?: {
+    source: 'CA1647-p115'; scope: 'houseAndDirection';
+    bodies: Array<{ bodyId: HoraryBodyId; radixHouse: HoraryHouseNumber; effectiveHouse: HoraryHouseNumber; housePoints: number; speedDegreesPerDay: number; motion: { rule: 'direct' | 'retrograde'; points: 4 | -5 } | null }>;
+  };
   sect: 'day' | 'night';
   sunAltitudeDegrees: number;
   dignities: Array<{

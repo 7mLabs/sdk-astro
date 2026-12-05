@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5.0 — Optional Lilly timeline and accidental dignities
+
+- Request house and motion evidence and an ordered two-significator timeline, including third-party contacts, stations, sign changes and supported perfection patterns. [Contract and scope](docs/release-1.5.0.md)
+
 ## 1.4.0
 
 Horary Lilly adds seven-body essential dignities, directed reception and inclusive turned houses. [Worked 1.3.0 comparison and conventions](docs/release-1.4.0.md).

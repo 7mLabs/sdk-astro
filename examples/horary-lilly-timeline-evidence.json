@@ -1,0 +1,247 @@
+{
+  "accidentalDignities": {
+    "bodies": [
+      {
+        "bodyId": "sun",
+        "effectiveHouse": 10,
+        "housePoints": 5,
+        "motion": null,
+        "radixHouse": 10,
+        "speedDegreesPerDay": 1.008948006838443
+      },
+      {
+        "bodyId": "moon",
+        "effectiveHouse": 2,
+        "housePoints": 3,
+        "motion": null,
+        "radixHouse": 2,
+        "speedDegreesPerDay": 13.199010353492541
+      },
+      {
+        "bodyId": "mercury",
+        "effectiveHouse": 9,
+        "housePoints": 2,
+        "motion": {
+          "points": 4,
+          "rule": "direct"
+        },
+        "radixHouse": 9,
+        "speedDegreesPerDay": 0.9307819228745329
+      },
+      {
+        "bodyId": "venus",
+        "effectiveHouse": 9,
+        "housePoints": 2,
+        "motion": {
+          "points": 4,
+          "rule": "direct"
+        },
+        "radixHouse": 9,
+        "speedDegreesPerDay": 0.23365685193671912
+      },
+      {
+        "bodyId": "mars",
+        "effectiveHouse": 7,
+        "housePoints": 4,
+        "motion": {
+          "points": 4,
+          "rule": "direct"
+        },
+        "radixHouse": 7,
+        "speedDegreesPerDay": 0.42786211796611473
+      },
+      {
+        "bodyId": "jupiter",
+        "effectiveHouse": 7,
+        "housePoints": 4,
+        "motion": {
+          "points": 4,
+          "rule": "direct"
+        },
+        "radixHouse": 7,
+        "speedDegreesPerDay": 0.07134306081846244
+      },
+      {
+        "bodyId": "saturn",
+        "effectiveHouse": 2,
+        "housePoints": 3,
+        "motion": {
+          "points": -5,
+          "rule": "retrograde"
+        },
+        "radixHouse": 2,
+        "speedDegreesPerDay": -0.0364194912204451
+      }
+    ],
+    "scope": "houseAndDirection",
+    "source": "CA1647-p115"
+  },
+  "timeline": {
+    "angleAtQuestion": null,
+    "bodyIds": [
+      "mercury",
+      "saturn"
+    ],
+    "events": [
+      {
+        "bodyIds": [
+          "moon",
+          "mercury"
+        ],
+        "details": {
+          "angle": 120.0,
+          "branchLongitude": 120.0
+        },
+        "id": "planetaryAspect:moon+mercury:120:ut1-2461362.94895175",
+        "julianDayUt1": 2461362.9489517463,
+        "phase": "history",
+        "type": "planetaryAspect",
+        "utc": {
+          "day": 18,
+          "hour": 10,
+          "minute": 46,
+          "month": 11,
+          "second": 29.055,
+          "year": 2026
+        }
+      },
+      {
+        "bodyIds": [
+          "moon",
+          "saturn"
+        ],
+        "details": {
+          "angle": 0.0,
+          "branchLongitude": 0.0
+        },
+        "id": "planetaryAspect:moon+saturn:0:ut1-2461365.36412469",
+        "julianDayUt1": 2461365.3641246944,
+        "phase": "future",
+        "type": "planetaryAspect",
+        "utc": {
+          "day": 20,
+          "hour": 20,
+          "minute": 44,
+          "month": 11,
+          "second": 19.997,
+          "year": 2026
+        }
+      },
+      {
+        "bodyIds": [
+          "sun",
+          "mercury"
+        ],
+        "details": {},
+        "id": "relativeStation:sun+mercury:0:ut1-2461365.52357345",
+        "julianDayUt1": 2461365.523573448,
+        "phase": "future",
+        "type": "relativeStation",
+        "utc": {
+          "day": 21,
+          "hour": 0,
+          "minute": 33,
+          "month": 11,
+          "second": 56.369,
+          "year": 2026
+        }
+      },
+      {
+        "bodyIds": [
+          "moon",
+          "mercury"
+        ],
+        "details": {
+          "angle": 180.0,
+          "branchLongitude": 180.0
+        },
+        "id": "planetaryAspect:moon+mercury:180:ut1-2461367.72726649",
+        "julianDayUt1": 2461367.727266493,
+        "phase": "future",
+        "type": "planetaryAspect",
+        "utc": {
+          "day": 23,
+          "hour": 5,
+          "minute": 27,
+          "month": 11,
+          "second": 15.448,
+          "year": 2026
+        }
+      },
+      {
+        "bodyIds": [
+          "moon",
+          "saturn"
+        ],
+        "details": {
+          "angle": 60.0,
+          "branchLongitude": 60.0
+        },
+        "id": "planetaryAspect:moon+saturn:60:ut1-2461369.50717062",
+        "julianDayUt1": 2461369.5071706204,
+        "phase": "future",
+        "type": "planetaryAspect",
+        "utc": {
+          "day": 25,
+          "hour": 0,
+          "minute": 10,
+          "month": 11,
+          "second": 19.164,
+          "year": 2026
+        }
+      },
+      {
+        "bodyIds": [
+          "moon",
+          "saturn"
+        ],
+        "details": {
+          "angle": 90.0,
+          "branchLongitude": 90.0
+        },
+        "id": "planetaryAspect:moon+saturn:90:ut1-2461371.49164987",
+        "julianDayUt1": 2461371.491649867,
+        "phase": "future",
+        "type": "planetaryAspect",
+        "utc": {
+          "day": 26,
+          "hour": 23,
+          "minute": 47,
+          "month": 11,
+          "second": 58.171,
+          "year": 2026
+        }
+      }
+    ],
+    "mechanisms": [],
+    "questionJulianDayUt1": 2461364.665745096,
+    "segmentEventId": null,
+    "status": "outsideOrb",
+    "window": {
+      "day": 17,
+      "durationDays": 10.0,
+      "endJulianDayUt1": 2461371.665745096,
+      "endUtc": {
+        "day": 27,
+        "hour": 3,
+        "minute": 58,
+        "month": 11,
+        "second": 39.99865025281906,
+        "year": 2026
+      },
+      "kind": "range",
+      "month": 11,
+      "startJulianDayUt1": 2461361.665745096,
+      "startUtc": {
+        "day": 17,
+        "hour": 3,
+        "minute": 58,
+        "month": 11,
+        "second": 40.00066190958023,
+        "year": 2026
+      },
+      "utcOffsetMinutes": 0,
+      "year": 2026
+    }
+  }
+}

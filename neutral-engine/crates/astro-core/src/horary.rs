@@ -1,5 +1,6 @@
 //! A question chart with explicitly versioned rules for significators and lunar aspects.
 use super::*;
+mod analysis;
 mod lilly;
 
 // The default identifies a specific edition of the rules. Callers omitting the
@@ -24,6 +25,8 @@ struct HoraryRequest {
     ruleset: Ruleset,
     #[serde(default, deserialize_with = "natal::present")]
     turned_house: Option<lilly::Turn>,
+    #[serde(default, deserialize_with = "natal::present")]
+    lilly_analysis: Option<analysis::Options>,
 }
 
 const CLASSICAL_BODIES: [&str; 7] = [
@@ -79,6 +82,9 @@ fn calculate(request: &HoraryRequest) -> Result<Value, (&'static str, String)> {
     }
     let system = natal::validate_horary_moment(&request.moment).map_err(invalid)?;
     let lilly = request.ruleset == Ruleset::Lilly1647V1;
+    if let Some(options) = &request.lilly_analysis {
+        options.validate(lilly).map_err(invalid)?;
+    }
     if let Some(turn) = &request.turned_house {
         if !lilly || !turn.valid() {
             return Err(invalid(
@@ -174,6 +180,19 @@ fn calculate(request: &HoraryRequest) -> Result<Value, (&'static str, String)> {
             request.turned_house.as_ref(),
             request.quesited_house as usize,
         );
+        if let Some(options) = &request.lilly_analysis {
+            if options.accidental_dignities {
+                data["lillyEvidence"]["accidentalDignities"] = analysis::accidentals(&chart);
+            }
+            if let Some(query) = &options.timeline {
+                let bounds = events::horary_bounds(jd, query.history_days, query.future_days)
+                    .map_err(invalid)?;
+                let scan = events::scan_horary(&bounds, &rules).map_err(failed)?;
+                data["lillyEvidence"]["timeline"] =
+                    analysis::timeline(query, jd, &chart, &data["lillyEvidence"], scan)
+                        .map_err(failed)?;
+            }
+        }
     }
     data["chart"] = chart;
     Ok(json!({

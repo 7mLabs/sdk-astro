@@ -188,6 +188,28 @@ impl Period {
     }
 }
 
+/// Day counts are measured from the question instant in UT1. The public scanner
+/// owns UTC conversion and half-open boundary handling.
+pub(super) fn horary_bounds(jd: f64, past: i32, future: i32) -> Result<PeriodBounds, String> {
+    let mut session = EphemerisSession::new()?;
+    let start = session.utc_from_ut1(jd - f64::from(past))?;
+    let end = session.utc_from_ut1(jd + f64::from(future))?;
+    if start.year < 1800 || end.year >= 2400 {
+        return Err("Horary timeline exceeds supported years 1800..2399".into());
+    }
+    Ok(PeriodBounds {
+        period: Period {
+            kind: "range".into(),
+            year: start.year,
+            month: Some(start.month),
+            day: Some(start.day),
+            utc_offset_minutes: 0,
+        },
+        start,
+        end,
+    })
+}
+
 pub(super) struct ScanOptions {
     pub bodies: Vec<String>,
     pub event_types: Vec<String>,
@@ -634,6 +656,7 @@ fn event(
             let (id, longitude) = spec.target.as_ref().unwrap();
             json!({"angle":angle,"branchLongitude":normalize(branch),"targetPointId":id,"targetLongitude":longitude})
         }
+        "relativeStation" => json!({}),
         "station" => json!({"direction":if direction>0.{"direct"}else{"retrograde"}}),
         _ => unreachable!(),
     };
@@ -651,7 +674,7 @@ fn event(
         root.t
     );
     Ok(
-        json!({"id":id,"type":spec.kind,"utc":utc,"local":local,"julianDayUt1":root.t,"bodyIds":body_ids,"positions":positions,"details":details,"precision":{"method":"bracketedRoot","bracketSeconds":root.bracket_seconds,"residual":root.residual,"residualUnit":if spec.kind=="station"{"degrees/day"}else{"degrees"}}}),
+        json!({"id":id,"type":spec.kind,"utc":utc,"local":local,"julianDayUt1":root.t,"bodyIds":body_ids,"positions":positions,"details":details,"precision":{"method":"bracketedRoot","bracketSeconds":root.bracket_seconds,"residual":root.residual,"residualUnit":if matches!(spec.kind, "station" | "relativeStation"){"degrees/day"}else{"degrees"}}}),
     )
 }
 fn append(events: &mut Vec<Value>, value: Value, start: f64, end: f64) -> Result<(), String> {
@@ -764,6 +787,30 @@ pub(super) fn scan(
     options: &ScanOptions,
     targets: &[Target],
 ) -> Result<ScanResult, String> {
+    scan_impl(bounds, options, targets, false)
+}
+
+pub(super) fn scan_horary(
+    bounds: &PeriodBounds,
+    rules: &[AspectRule],
+) -> Result<ScanResult, String> {
+    let options = ScanOptions {
+        bodies: BODY_IDS[..7].iter().map(|s| s.to_string()).collect(),
+        event_types: ["planetaryAspect", "ingress", "station"]
+            .iter()
+            .map(|s| s.to_string())
+            .collect(),
+        rules: rules.to_vec(),
+    };
+    scan_impl(bounds, &options, &[], true)
+}
+
+fn scan_impl(
+    bounds: &PeriodBounds,
+    options: &ScanOptions,
+    targets: &[Target],
+    relative_turns: bool,
+) -> Result<ScanResult, String> {
     options.validate()?;
     let mut ids = HashSet::new();
     if targets.len() > 26
@@ -807,6 +854,18 @@ pub(super) fn scan(
                 entry.insert(extrema(&mut sampler, spec.model, left, right)?);
             }
             let extrema = &turns[&key];
+            if relative_turns && spec.kind == "planetaryAspect" {
+                let turning = Spec {
+                    kind: "relativeStation",
+                    model: spec.model,
+                    branches: Vec::new(),
+                    target: None,
+                };
+                for root in extrema {
+                    let record = event(&mut sampler, &turning, *root, 0., 0., 0., offset)?;
+                    append(&mut events, record, start, end)?;
+                }
+            }
             let (origin, _) = spec.model.evaluate(&mut sampler, left)?;
             let mut divisions = vec![left];
             divisions.extend(

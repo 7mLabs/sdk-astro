@@ -40,3 +40,10 @@ const evidence = calculate({ ...request, ruleset: 'lilly-1647-v1', turnedHouse: 
 const turnedRuler: HoraryBodyId | undefined = evidence?.turnedHouse?.significator.rulerBodyId;
 const mutual: boolean | undefined = evidence?.receptions[0]?.mutual;
 void [turnedRuler, mutual];
+
+const detailed = calculate({...request, ruleset:'lilly-1647-v1', lillyAnalysis: {
+  accidentalDignities:true, timeline:{bodyIds:['mars','venus'],historyDays:2,futureDays:7},
+}});
+const timelineEvent = detailed.data.lillyEvidence?.timeline?.events[0];
+const eventBody: HoraryBodyId | undefined = timelineEvent?.bodyIds[0];
+void eventBody;

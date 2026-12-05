@@ -6,7 +6,7 @@
   "additionalProperties": false,
   "required": ["operation", "moment", "quesitedHouse"],
   "if": { "required": ["ruleset"], "properties": { "ruleset": { "const": "lilly-1647-v1" } } },
-  "else": { "properties": { "turnedHouse": false } },
+  "else": { "properties": { "turnedHouse": false, "lillyAnalysis": false } },
   "then": { "properties": { "moment": { "type": "object", "properties": { "houseSystem": { "const": "regiomontanus" } } } } },
   "properties": {
     "operation": { "const": "horary" },
@@ -20,6 +20,7 @@
         "houseSystem": { "$ref": "#/$defs/houseSystem" }
       }
     },
+    "lillyAnalysis": {"type": "object", "additionalProperties": false, "properties": {"accidentalDignities": {"type": "boolean"}, "timeline": {"type": "object", "required": ["bodyIds", "historyDays", "futureDays"], "properties": {"bodyIds": {"type": "array", "items": {"enum": ["sun", "moon", "mercury", "venus", "mars", "jupiter", "saturn"]}, "minItems": 2, "maxItems": 2, "uniqueItems": true}, "historyDays": {"type": "integer", "minimum": 0, "maximum": 31}, "futureDays": {"type": "integer", "minimum": 1, "maximum": 31}}, "additionalProperties": false}}, "anyOf": [{"properties": {"timeline": true}, "required": ["timeline"]}, {"required": ["accidentalDignities"], "properties": {"accidentalDignities": {"const": true}}}]},
     "turnedHouse": { "$ref": "#/$defs/turn" },
     "quesitedHouse": {
       "description": "House of the matter asked about, selected by the caller.",
