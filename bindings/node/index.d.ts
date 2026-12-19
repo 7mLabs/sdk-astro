@@ -166,7 +166,7 @@ export interface HoraryRequest {
   /** Omission selects western-traditional-v1. */
   ruleset?: HoraryRuleset;
   /** Optional Lilly evidence. A scan requires distinct classical bodies and explicit bounds. */
-  lillyAnalysis?: { accidentalDignities?: boolean; timeline?: { bodyIds: [HoraryBodyId, HoraryBodyId]; historyDays: number; futureDays: number } };
+  lillyAnalysis?: { extended?: boolean; accidentalDignities?: boolean; timeline?: { bodyIds: [HoraryBodyId, HoraryBodyId]; historyDays: number; futureDays: number } };
   /** Lilly only. Count relativeHouse inclusively from baseHouse. */
   turnedHouse?: { baseHouse: HoraryHouseNumber; relativeHouse: HoraryHouseNumber };
 }
@@ -185,7 +185,122 @@ export type HoraryMoonCourse = {
   | { isVoidOfCourse: false; nextAspect: HoraryLunarContact }
 );
 export type LillyDignity = 'domicile' | 'exaltation' | 'triplicity' | 'term' | 'face';
+export interface LillyFortitudes {
+  source: 'CA1647-p115';
+  nodeModel: 'mean';
+  partile: 'sameNumberedDegree';
+  targetLongitudes: {
+    venus: number;
+    jupiter: number;
+    mars: number;
+    saturn: number;
+    northNode: number;
+    southNode: number;
+    regulus: number;
+    spica: number;
+    algol: number;
+  };
+  bodies: Array<{
+    bodyId: HoraryBodyId;
+    solar: null | {
+      condition: 'cazimi' | 'combust' | 'underBeams' | 'free';
+      points: 5 | -4 | -5;
+      sameSign: boolean;
+      distanceDegrees: number;
+      side: 'oriental' | 'occidental' | null;
+    };
+    orientation: null | {
+      rule: 'oriental' | 'occidental' | 'increasingLight' | 'decreasingLight';
+      points: -2 | 2;
+    };
+    motion24h: {
+      signedDegrees: number;
+      meanDegrees: number;
+      rule: 'swift' | 'slow' | 'equal';
+      points: -2 | 0 | 2;
+    };
+    contacts: Array<{
+      targetId: 'venus' | 'jupiter' | 'mars' | 'saturn' | 'northNode' | 'southNode' | 'regulus' | 'spica' | 'algol';
+      angle: HoraryAspectAngle;
+      orbDegrees: number;
+      points: -5 | -4 | -3 | 3 | 4 | 5 | 6;
+    }>;
+    besiegementPoints: -5 | 0;
+  }>;
+}
+export interface LillyConsiderations {
+  source: 'CA1647-pp121-123';
+  planetaryHour: {
+    status: 'noBracket';
+  } | {
+    status: 'available';
+    dayRuler: HoraryBodyId;
+    number: number;
+    ruler: HoraryBodyId;
+    startJulianDayUt1: number;
+    endJulianDayUt1: number;
+    sameRuler: boolean;
+    rulesRisingTriplicity: boolean;
+    activeTriplicityRuler: boolean;
+    sameBaseNature: boolean;
+  };
+  ascendant: {
+    degreeInSign: number;
+    early: boolean;
+    late: boolean;
+    shortAscensionList: boolean;
+  };
+  ascendantRulerCombust: boolean;
+  moon: {
+    degreeInSign: number;
+    lastThreeDegrees: boolean;
+    lateSignList: boolean;
+    viaCombusta: boolean;
+    voidOfCourse: boolean;
+    voidExceptionSign: boolean;
+  };
+  saturn: {
+    effectiveHouse: HoraryHouseNumber;
+    inFirst: boolean;
+    inSeventh: boolean;
+    retrograde: boolean;
+  };
+  seventh: {
+    isQuesited: boolean;
+    ruler: HoraryBodyId;
+    rulerRetrograde: boolean;
+    rulerInFall: boolean;
+    rulerInMaleficTerm: boolean;
+  };
+  requiresContext: Array<string>;
+}
+export interface LillyReview {
+  phase: 'outsideOrb' | 'exact' | 'stationary' | 'applying' | 'separating';
+  gapDegrees: null | number;
+  bodies: Array<{
+    bodyId: HoraryBodyId;
+    speedDegreesPerDay: number;
+    sign: string;
+    modality: 'cardinal' | 'fixed' | 'mutable';
+    effectiveHouse: HoraryHouseNumber;
+    houseType: 'angular' | 'succedent' | 'cadent';
+  }>;
+  pairContacts: Array<{
+    eventId: string;
+    offsetDaysUt1: number;
+    boundaryIds: Array<string>;
+  }>;
+  futureBoundaryIds: Array<string>;
+  interveningContactIds: Array<string>;
+  firstFutureLimit: 'pairContact' | 'coincident' | 'boundary' | 'windowEnd';
+  chains: Array<{
+    bodyIds: Array<HoraryBodyId>;
+    contactIds: Array<string>;
+    boundaryIds: Array<string>;
+  }>;
+}
 export interface LillyTimeline {
+  review?: LillyReview;
   bodyIds: [HoraryBodyId, HoraryBodyId];
   window: Omit<NormalizedForecastPeriod, 'kind'> & { kind: 'range' };
   questionJulianDayUt1: number;
@@ -200,6 +315,8 @@ export interface LillyTimeline {
   mechanisms: Array<{ kind: 'direct' | 'translation' | 'collection' | 'prohibition' | 'frustration' | 'refranation'; thirdOrTurningBodyId: HoraryBodyId | null; eventIds: string[] }>;
 }
 export interface LillyEvidence {
+  fortitudes?: LillyFortitudes;
+  considerations?: LillyConsiderations;
   timeline?: LillyTimeline;
   accidentalDignities?: {
     source: 'CA1647-p115'; scope: 'houseAndDirection';

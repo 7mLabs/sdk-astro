@@ -1,6 +1,8 @@
 //! A question chart with explicitly versioned rules for significators and lunar aspects.
 use super::*;
 mod analysis;
+mod conditions;
+mod considerations;
 mod lilly;
 
 // The default identifies a specific edition of the rules. Callers omitting the
@@ -72,6 +74,12 @@ fn next_cusp(house: usize, longitude: f64, cusps: &[Value], direction: f64) -> V
     } else {
         Value::Null
     }
+}
+
+fn effective_house(p: &Value) -> u64 {
+    p["nextCuspWithinFiveDegrees"]["houseNumber"]
+        .as_u64()
+        .unwrap_or_else(|| p["house"].as_u64().unwrap())
 }
 
 fn calculate(request: &HoraryRequest) -> Result<Value, (&'static str, String)> {
@@ -181,16 +189,30 @@ fn calculate(request: &HoraryRequest) -> Result<Value, (&'static str, String)> {
             request.quesited_house as usize,
         );
         if let Some(options) = &request.lilly_analysis {
-            if options.accidental_dignities {
+            if options.accidental_dignities || options.extended {
                 data["lillyEvidence"]["accidentalDignities"] = analysis::accidentals(&chart);
+            }
+            if options.extended {
+                let table = conditions::table(&chart, jd).map_err(failed)?;
+                let checks =
+                    considerations::facts(&chart, &data, &table, jd, request.quesited_house)
+                        .map_err(failed)?;
+                data["lillyEvidence"]["fortitudes"] = table;
+                data["lillyEvidence"]["considerations"] = checks;
             }
             if let Some(query) = &options.timeline {
                 let bounds = events::horary_bounds(jd, query.history_days, query.future_days)
                     .map_err(invalid)?;
                 let scan = events::scan_horary(&bounds, &rules).map_err(failed)?;
-                data["lillyEvidence"]["timeline"] =
-                    analysis::timeline(query, jd, &chart, &data["lillyEvidence"], scan)
-                        .map_err(failed)?;
+                data["lillyEvidence"]["timeline"] = analysis::timeline(
+                    query,
+                    jd,
+                    &chart,
+                    &data["lillyEvidence"],
+                    scan,
+                    options.extended,
+                )
+                .map_err(failed)?;
             }
         }
     }

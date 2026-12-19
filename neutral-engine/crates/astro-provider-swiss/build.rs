@@ -11,6 +11,17 @@ fn main() {
         format!("static const unsigned char astro_ephemeris[] = {{{bytes}}};"),
     )
     .unwrap();
+    let stars = std::fs::read("data/lilly-stars.txt").unwrap();
+    let bytes = stars
+        .iter()
+        .map(|b| b.to_string())
+        .collect::<Vec<_>>()
+        .join(",");
+    std::fs::write(
+        out.join("astro_stars.h"),
+        format!("static const unsigned char astro_stars[] = {{{bytes}}};"),
+    )
+    .unwrap();
     let mut build = cc::Build::new();
     // Swiss rates are used to refine roots close to zero. Keep their arithmetic
     // identical when Cargo builds the wrapper in debug or release mode.

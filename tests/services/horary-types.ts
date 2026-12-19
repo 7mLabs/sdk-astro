@@ -47,3 +47,11 @@ const detailed = calculate({...request, ruleset:'lilly-1647-v1', lillyAnalysis: 
 const timelineEvent = detailed.data.lillyEvidence?.timeline?.events[0];
 const eventBody: HoraryBodyId | undefined = timelineEvent?.bodyIds[0];
 void eventBody;
+
+const extra = calculate({...request, ruleset:'lilly-1647-v1', lillyAnalysis:{extended:true,
+  timeline:{bodyIds:['mercury','jupiter'],historyDays:3,futureDays:19}}}).data.lillyEvidence;
+const gap: number | null | undefined = extra?.timeline?.review?.gapDegrees;
+const hr = extra?.considerations?.planetaryHour;
+const ruler16: HoraryBodyId | undefined = hr?.status==='available' ? hr.ruler : undefined;
+const body16: HoraryBodyId | undefined = extra?.fortitudes?.bodies[0].bodyId;
+void [gap,ruler16,body16];

@@ -25,6 +25,13 @@ extern "C" {
         pos: *mut c_double,
         err: *mut c_char,
     ) -> c_int;
+    fn swe_fixstar_ut(
+        star: *mut c_char,
+        jd: c_double,
+        flags: c_int,
+        pos: *mut c_double,
+        err: *mut c_char,
+    ) -> c_int;
     fn swe_azalt(
         jd: c_double,
         flag: c_int,
@@ -207,6 +214,34 @@ impl EphemerisSession {
         let guard = PROVIDER.lock().map_err(|_| "Provider lock is poisoned")?;
         reset_provider();
         Ok(Self { _guard: guard })
+    }
+
+    /// Apparent geocentric longitudes of Regulus, Spica and Algol, in that order.
+    pub fn lilly_stars(&mut self, jd: f64) -> Result<[f64; 3], String> {
+        if !jd.is_finite() {
+            return Err("Non-finite star epoch".into());
+        }
+        let mut result = [0.; 3];
+        for (slot, name) in result.iter_mut().zip(["Regulus", "Spica", "Algol"]) {
+            // Swiss rewrites the search string to its canonical name.
+            let mut star = [0 as c_char; 256];
+            for (out, byte) in star.iter_mut().zip(name.bytes()) {
+                *out = byte as c_char;
+            }
+            let mut pos = [0.; 6];
+            let mut err = [0 as c_char; 256];
+            let flags = unsafe {
+                swe_fixstar_ut(star.as_mut_ptr(), jd, 4, pos.as_mut_ptr(), err.as_mut_ptr())
+            };
+            if flags < 0 {
+                return Err(message(&err));
+            }
+            if flags & 7 != 4 || !(0.0..360.).contains(&pos[0]) {
+                return Err(format!("Invalid star longitude for {name}"));
+            }
+            *slot = pos[0];
+        }
+        Ok(result)
     }
 
     /// Geocentric solar centre relative to the true local horizon (no refraction).

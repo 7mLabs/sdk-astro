@@ -1,6 +1,8 @@
 <a href="../README.md"><img src="assets/readme/logo-7mlabs.png" width="180" alt="7mlabs"></a>
 
-# Tài liệu Astro SDK 1.5.0
+# Tài liệu Astro SDK 1.6.0
+
+[Horary Lilly 1.6.0](release-1.6.0.vi.md) · [English](release-1.6.0.md)
 
 [Horary Lilly 1.5.0 và timeline](release-1.5.0.md)
 

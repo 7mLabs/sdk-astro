@@ -119,7 +119,8 @@ for case in cases:
     print("PASS parity:", case["name"])
 
 horary_examples = {"horary-request.json": "increasingLongitude", "horary-polar-request.json": "decreasingLongitude",
-                  "horary-lilly-request.json": "increasingLongitude"}
+                  "horary-lilly-request.json": "increasingLongitude",
+                  "horary-lilly-extended.json": "increasingLongitude"}
 for filename, order in horary_examples.items():
     horary_request = (ROOT / "examples" / filename).read_text()
     horary_reference = json.loads(run(commands["rust"] + [horary_request], capture=True))

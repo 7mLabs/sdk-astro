@@ -151,6 +151,15 @@ try:
     assert evidence['timeline']['status']=='outsideOrb' and len(evidence['timeline']['events'])==6
     assert len(evidence['accidentalDignities']['bodies'])==7
     counts['horary']+=1
+    extra=invoke('calculate',json.loads((ROOT/'examples/horary-lilly-extended.json').read_text()))
+    facts=extra['data']['lillyEvidence']
+    assert not extra['errors'] and len(facts['fortitudes']['bodies'])==7
+    assert facts['considerations']['planetaryHour']['number']==13
+    review=facts['timeline']['review']
+    assert review['phase']=='applying' and abs(review['gapDegrees']-4.452658)<1e-5
+    assert review['firstFutureLimit']=='boundary' and not review['pairContacts']
+    assert any(len(c['bodyIds'])==4 for c in review['chains'])
+    counts['horary']+=1
     # Exercise Davison through the actual final wheel/NuGet/npm installations.
     for variant in ['uncorrected','corrected']:
         request=json.loads((ROOT/f'examples/davison-{variant}-request.json').read_text())

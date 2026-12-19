@@ -207,3 +207,53 @@ for (const sample of timelineFixture.mechanismCases) {
     assert.ok(Math.abs(e.julianDayUt1-sample.trace[i].julianDayUt1)*86400 < 1);
   });
 }
+
+const request16 = require('../../examples/horary-lilly-extended.json');
+const sample16 = require('../conformance/horary-lilly-extended.json');
+check('horary-request',request16);
+const output16 = sdk.calculate(request16);
+check('horary-response',output16);
+const {fortitudes,considerations,timeline:timeline16} = output16.data.lillyEvidence;
+const {review} = timeline16;
+for (const key of ['phase','firstFutureLimit','pairContacts']) assert.deepEqual(review[key],sample16[key]);
+assert.ok(Math.abs(review.gapDegrees-sample16.gapDegrees)<1e-5);
+const byId = new Map(timeline16.events.map(e => [e.id,e]));
+assert.deepEqual(review.futureBoundaryIds.map(id=>byId.get(id).type),sample16.futureBoundaries);
+assert.ok(timeline16.mechanisms.some(m=>m.kind==='refranation'));
+assert.ok(review.chains.some(c=>c.bodyIds.join()===sample16.chain.join() && c.boundaryIds.length>0));
+for(const chain of review.chains){
+  assert.equal(chain.contactIds.length+1,chain.bodyIds.length);
+  chain.contactIds.forEach((id,i)=>{
+    const e=byId.get(id);
+    assert.equal(e.type,'planetaryAspect');
+    assert.ok(chain.bodyIds.slice(i,i+2).every(b=>e.bodyIds.includes(b)));
+    if(i) assert.ok(e.julianDayUt1>byId.get(chain.contactIds[i-1]).julianDayUt1);
+  });
+}
+const hour16=considerations.planetaryHour;
+assert.equal(hour16.number,sample16.hour);
+assert.equal(hour16.ruler,sample16.hourRuler);
+assert.ok(hour16.startJulianDayUt1<=timeline16.questionJulianDayUt1 && timeline16.questionJulianDayUt1<hour16.endJulianDayUt1);
+const [planet16,star16,points16]=sample16.starContact;
+assert.ok(fortitudes.bodies.find(p=>p.bodyId===planet16).contacts.some(c=>c.targetId===star16&&c.points===points16));
+assert.equal(fortitudes.bodies.find(p=>p.bodyId==='sun').solar,null);
+assert.equal(extended.fortitudes,undefined);
+assert.equal(extended.timeline.review,undefined);
+const local16={...localMoney,lillyAnalysis:{extended:true}};
+check('calculate-from-local',local16);
+const single16=sdk.calculateFromLocal(local16);
+check('horary-response',single16);
+assert.deepEqual(single16.data,sdk.calculate({...money,lillyAnalysis:{extended:true}}).data);
+assert.equal(single16.data.lillyEvidence.timeline,undefined);
+for(const bad of [{...money,lillyAnalysis:{extended:false}},{...money,lillyAnalysis:{extended:1}},
+  {...request,lillyAnalysis:{extended:true}}]){
+  check('horary-request',bad,false);
+  assert.equal(JSON.parse(sdk.calculateJson(JSON.stringify(bad))).errors[0].code,'INVALID_INPUT');
+}
+const opposition16 = sdk.calculate({...money,moment:{...money.moment,utc:{year:2026,month:1,day:2,hour:16,minute:0}},
+ lillyAnalysis:{extended:true,timeline:{bodyIds:['moon','sun'],historyDays:1,futureDays:1}}}).data.lillyEvidence;
+assert.equal(opposition16.timeline.review.pairContacts[0].eventId,exact.id);
+assert.ok(Math.abs(opposition16.timeline.review.pairContacts[0].offsetDaysUt1-0.752018)<1e-5);
+assert.equal(opposition16.fortitudes.bodies.find(p=>p.bodyId==='venus').solar.condition,'combust');
+assert.equal(opposition16.fortitudes.bodies.find(p=>p.bodyId==='mercury').solar.condition,'underBeams');
+console.log('Lilly 1.6 extended table, hours, chains, boundaries, physical timing and compatibility passed');

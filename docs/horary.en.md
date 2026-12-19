@@ -60,7 +60,7 @@ For local civil time, use `calculateFromLocal` with `moment.local`, `moment.loca
 
 For historical differences in the definition of Void-of-Course, see [Deborah Houlding, The Moon as the transmitter of influences](https://www.skyscript.co.uk/moon2.html).
 
-## Development after 1.2.2
+## Released scope and development priorities
 
 ### SDK conventions · `western-traditional-v1`
 
@@ -72,7 +72,7 @@ Proposed maintenance covers defects against the specification, performance and i
 
 **Shipped in 1.2.2.** The SDK casts a Regiomontanus chart, identifies the rulers of the querent’s and caller-selected quesited houses, applies planetary pair orbs to five major aspects, reports proximity within 5° of the following cusp, and computes the documented lunar indicator. [Sources, computational conventions and reference chart](release-1.2.2.md)
 
-| Proposed milestone | Data available to the application | Release checks |
+| Released version | Data available to the application | Release checks |
 | --- | --- | --- |
 | 1.4.0 · Dignities, reception and turned houses | Dignities by sign, degree and day/night where applicable. Directed reception with its grounds and mutuality. For turned houses, the caller selects the role and base house; the SDK counts houses, returns their rulers and identifies shared rulers. | Compare against Lilly’s dignity table on p. 104. Test both sides of degree boundaries, day/night, one-way and mutual reception, and counting past house 12. [Facsimile of Lilly’s table](https://www.skyscript.co.uk/ca_downloads.html) |
 | 1.5.0 · Aspect history and perfection | For selected significators, return recent exact aspects and the order of upcoming contacts within a stated search interval. Identify direct perfection, translation and collection of light, prohibition, frustration and refranation from the event sequence and each mechanism’s documented conditions. | For each mechanism, cite the rule and test a qualifying example and a near miss. Cover sign changes, reversals of motion and applications still open at the search boundary. [William Lilly, Christian Astrology](https://lib.wildla.in/books/Christian%20Astrology%201-2%20by%20William%20Lilly.pdf) |
@@ -80,3 +80,7 @@ Proposed maintenance covers defects against the specification, performance and i
 See the [1.4.0 comparison and computational conventions](release-1.4.0.md). Each released indicator should name its source, identify any convention selected by the SDK and expose the evidence needed to check the result. The application identifies the subjects of the question and weighs the indicators when forming a judgment.
 
 [Lilly 1.5.0 · Contract, examples and rule coverage](release-1.5.0.md)
+
+## William Lilly in 1.6.0
+
+Enable `lillyAnalysis.extended` for table rows, solar conditions and considerations. Add a `timeline` for ordered contact paths, boundaries and astronomical timing. Contextual exceptions and any symbolic time units remain with the reader. [Rules, scope and tests](release-1.6.0.md)

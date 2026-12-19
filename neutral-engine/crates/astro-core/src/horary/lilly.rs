@@ -26,7 +26,7 @@ const EXALTATIONS: [Option<&str>; 12] = [
     None,
     Some(VENUS),
 ];
-const TRIPLICITIES: [[&str; 2]; 4] = [
+pub(super) const TRIPLICITIES: [[&str; 2]; 4] = [
     [SUN, JUPITER],
     [VENUS, MOON],
     [SATURN, MERCURY],

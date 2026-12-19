@@ -60,7 +60,7 @@ Nếu đầu vào là giờ địa phương, dùng `calculateFromLocal` với `m
 
 Để đối chiếu các cách hiểu khác nhau về Void-of-Course, xem [Deborah Houlding, The Moon as the transmitter of influences](https://www.skyscript.co.uk/moon2.html).
 
-## Hướng phát triển sau 1.2.2
+## Phạm vi đã phát hành và hướng phát triển
 
 ### Quy ước của SDK · `western-traditional-v1`
 
@@ -72,7 +72,7 @@ Hướng nâng cấp đề xuất là sửa các lỗi sai với đặc tả, c�
 
 **Đã phát hành trong 1.2.2.** SDK lập lá số Regiomontanus, xác định chủ tinh cho nhà của người hỏi và nhà của đối tượng do ứng dụng chọn, xét năm góc chính theo orb của từng cặp hành tinh, trả khoảng cách đến đỉnh nhà kế tiếp trong 5° và tính chỉ báo Mặt Trăng theo quy ước đã công bố. [Nguồn, các lựa chọn khi chuyển quy tắc thành phép tính và ca đối chiếu](release-1.2.2.md)
 
-| Mốc đề xuất | Dữ kiện mà ứng dụng sẽ nhận | Cách kiểm tra trước khi phát hành |
+| Đã phát hành | Dữ kiện ứng dụng nhận được | Cách kiểm tra |
 | --- | --- | --- |
 | 1.4.0 · Phẩm chất, tiếp nhận và nhà phái sinh | Phẩm chất hành tinh theo cung, độ và ngày/đêm khi quy tắc yêu cầu; hành tinh nào tiếp nhận hành tinh nào, theo phẩm chất nào, có tiếp nhận lẫn nhau hay không. Với nhà phái sinh, ứng dụng chọn vai trò và nhà gốc; SDK đếm nhà, trả chủ tinh và chỉ rõ khi hai vai trò trùng chủ tinh. | Đối chiếu bảng phẩm chất trang 104 của Lilly; thử hai phía của ranh giới độ, lá số ngày/đêm, tiếp nhận một chiều/hai chiều và trường hợp đếm nhà qua nhà 12. [Bản chụp bảng của Lilly](https://www.skyscript.co.uk/ca_downloads.html) |
 | 1.5.0 · Diễn biến và sự hoàn tất góc (*perfection*) | Với các hành tinh đại diện đã chọn, trả các góc vừa hoàn tất và thứ tự tiếp xúc sắp tới trong khoảng khảo sát. Từ chuỗi đó, nhận diện góc hoàn tất trực tiếp, truyền sáng (*translation*), tụ sáng (*collection*) và trường hợp bị ngăn hoặc gián đoạn (*prohibition*, *frustration*, *refranation*) theo từng điều kiện đã đối chiếu. | Mỗi cơ chế cần nguồn, ví dụ thỏa điều kiện và ví dụ gần giống nhưng thiếu điều kiện. Kiểm tra đổi cung, đổi chiều và trường hợp hết khoảng khảo sát khi góc còn đang tiến tới. [William Lilly, Christian Astrology](https://lib.wildla.in/books/Christian%20Astrology%201-2%20by%20William%20Lilly.pdf) |
@@ -80,3 +80,7 @@ Hướng nâng cấp đề xuất là sửa các lỗi sai với đặc tả, c�
 Xem [ví dụ 1.4.0 so với 1.3.0 và công thức](release-1.4.0.md). Khi ra mắt một chỉ báo, tài liệu cần cho biết căn cứ, lựa chọn của SDK ở điểm có nhiều cách hiểu và dữ liệu nào cho phép ứng dụng kiểm tra kết quả. Ứng dụng chọn đối tượng của câu hỏi và cân nhắc các chỉ báo để đưa ra lời luận.
 
 [Lilly 1.5.0 · Contract, examples and rule coverage](release-1.5.0.md)
+
+## William Lilly trong 1.6.0
+
+Dùng `lillyAnalysis.extended: true` để lấy dữ kiện của bảng trang 115, điều kiện gần Mặt Trời và dấu hiệu cần cân nhắc trước khi luận. Thêm `timeline` để xem các chuỗi tiếp xúc, ranh giới và thời gian thiên văn. SDK để người đọc tự cân nhắc ngoại lệ và chọn đơn vị thời gian. [Quy tắc, phạm vi và kiểm thử](release-1.6.0.vi.md)

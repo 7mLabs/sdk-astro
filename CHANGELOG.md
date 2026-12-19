@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6.0 — Extended Lilly evidence
+
+- Opt into accidental fortitudes, solar conditions and considerations including planetary hours. A selected timeline adds ordered contact paths, boundaries, degree gaps and elapsed astronomical time. Existing requests retain their response shape. [English](docs/release-1.6.0.md) · [Tiếng Việt](docs/release-1.6.0.vi.md)
+
 ## 1.5.0 — Optional Lilly timeline and accidental dignities
 
 - Request house and motion evidence and an ordered two-significator timeline, including third-party contacts, stations, sign changes and supported perfection patterns. [Contract and scope](docs/release-1.5.0.md)

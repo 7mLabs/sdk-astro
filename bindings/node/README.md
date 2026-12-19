@@ -5,10 +5,10 @@ Offline natal, synastry, composite, forecasts and astronomical event data using 
 ## Install and update
 
 ```sh
-npm install --save-exact @7mlabs/astrology@1.5.0
+npm install --save-exact @7mlabs/astrology@1.6.0
 ```
 
-This release uses version `1.5.0`. Pass `operation: "horary"`, the question time and location, and `quesitedHouse` to `calculate`. Pass its result to `renderChartSvg` to draw the question chart. [Horary example](https://github.com/7mLabs/sdk-astro/blob/v1.5.0/docs/horary.en.md)
+This release uses version `1.6.0`. Pass `operation: "horary"`, the question time and location, and `quesitedHouse` to `calculate`. Pass its result to `renderChartSvg` to draw the question chart. [Horary example](https://github.com/7mLabs/sdk-astro/blob/v1.6.0/docs/horary.en.md)
 
 The default `western-traditional-v1` reproduces the SDK’s fixed orbs and its search for exact lunar contacts before the next sign ingress, as used in 1.2.0–1.2.1. For the supported William Lilly indicators, select `lilly-1647-v1` when calculating the chart. The pair limit is half the sum of the two planetary orbs. The Moon test checks both a separating and an applying contact within orb at the question instant. [Formulas and worked example](https://github.com/7mLabs/sdk-astro/blob/main/README.en.md#horary) · [SDK release history](https://github.com/7mLabs/sdk-astro/blob/main/README.en.md#validation)
 
@@ -117,3 +117,5 @@ const model = sdk.buildChartModel(payload, { sections: ['wheel'] });
 See [the 1.0 release contract](https://github.com/7mlabs/sdk-astro/blob/main/docs/release-1.0.md).
 
 Davison is available from SDK 1.1.0 (`operation: "davison"`, `variant: "uncorrected"` or `"corrected"`) through the existing calculation entry point. Existing 1.0.x request shapes remain supported. [Davison contract](https://github.com/7mLabs/sdk-astro/blob/v1.2.0/docs/davison.md).
+
+For the [1.6.0 Lilly calculation evidence](https://github.com/7mLabs/sdk-astro/blob/v1.6.0/docs/release-1.6.0.md), set `ruleset` to `lilly-1647-v1` and enable `lillyAnalysis.extended`. Supply a pair and scan window in `lillyAnalysis.timeline` for contact chains and timing.

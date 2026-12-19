@@ -17,7 +17,7 @@
     },
     {
       "path": "bindings/node/index.d.ts",
-      "sha256": "b96f360723dd9e4a8f5f72267943d1919f0f86326628c454e640aa60757f7394"
+      "sha256": "6a7795f6447399bf3596d76fc25b343c208e34bb7dcabc0162cb9abd9117ec07"
     },
     {
       "path": "bindings/python/setup.py",
@@ -25,7 +25,7 @@
     },
     {
       "path": "bindings/python/sevenmlabs_astrology/__init__.py",
-      "sha256": "10334c2ea944374ecc443882a735707b6727eeb7372a773bed3a4015535105eb"
+      "sha256": "8261843e6687dd787c69e6150990cb5673ee9d9fe5ab3563c365f41d0bae0efb"
     },
     {
       "path": "examples/c/main.c",
@@ -33,7 +33,7 @@
     },
     {
       "path": "examples/dotnet/Example.csproj",
-      "sha256": "5ad47970e4ab5f94c3bfce5ac09acb5e8f1113670f5f091475f2c2fd67b910c8"
+      "sha256": "bbd619cfc7377b97cd5af9d153c9b2a4fdabac09c0989ac758bf8355333c2364"
     },
     {
       "path": "examples/dotnet/Program.cs",
@@ -197,7 +197,7 @@
     },
     {
       "path": "neutral-engine/Cargo.toml",
-      "sha256": "d0b393b24812d86fe0180f14f59067bc2915b34df716a9d6403a6ba6736e557b"
+      "sha256": "cccdea7c2a069f3a5e3d29988b64a8e1f958e1c11404bd13876e16dcc7ae96ec"
     },
     {
       "path": "neutral-engine/crates/astro-core/Cargo.toml",
@@ -249,15 +249,27 @@
     },
     {
       "path": "neutral-engine/crates/astro-core/src/horary.rs",
-      "sha256": "381fe7c02e02486e9873c98b39e0049f58a8fa81dedaeebc6f908d9b5316ffe5"
+      "sha256": "6113d753458e03e2fce5a34513be765e3b66f3a913a9b8cc03d04048567cd985"
     },
     {
       "path": "neutral-engine/crates/astro-core/src/horary/analysis.rs",
-      "sha256": "51f5ac8bf169da5686bd50c5555a1510b102221084aeb61ef189b9bf01f7e138"
+      "sha256": "bd3fab5c4c9e7358ea17bf3842d08ce61efdedc8840fa4ee6883dc184d271d3d"
+    },
+    {
+      "path": "neutral-engine/crates/astro-core/src/horary/analysis/review.rs",
+      "sha256": "e2e64fbe3f4c42d306fc8d1d181e7816b21e5f108c8d010c1e4d43a3f21f9131"
+    },
+    {
+      "path": "neutral-engine/crates/astro-core/src/horary/conditions.rs",
+      "sha256": "950a80425f983410963bae5d6f5c28087261808bcd304c8c816cd09d9de2efb6"
+    },
+    {
+      "path": "neutral-engine/crates/astro-core/src/horary/considerations.rs",
+      "sha256": "887229d0e149b97f1dbe7936d2c52fca1c6422ac83076df378f782b71ca755c6"
     },
     {
       "path": "neutral-engine/crates/astro-core/src/horary/lilly.rs",
-      "sha256": "5af6a78d8a5a4b40aefccf9828e37a7cc84ea81c15d88a8f6d4e143faff73454"
+      "sha256": "e769cafa93004baae7705f882b5ff2aa1e84197e401180b9f956a6540644f079"
     },
     {
       "path": "neutral-engine/crates/astro-core/src/lib.rs",
@@ -337,15 +349,15 @@
     },
     {
       "path": "neutral-engine/crates/astro-provider-swiss/build.rs",
-      "sha256": "8c3b7a89671695b8714099ae7f2ff40d8dfb6ece17a192c70763eb9756ebce55"
+      "sha256": "f33ac24114e7b82011a4fe30f14c01c6e5509d45c8bcb3da5495b884383ce400"
     },
     {
       "path": "neutral-engine/crates/astro-provider-swiss/embedded_ephemeris.c",
-      "sha256": "e38c1a2abbb409a0934c1c29ec18fa9013fde214e1b941d59c78e8f2263bf1b6"
+      "sha256": "13a3edeee029fdb1e352ad649fe0ae5bcf11e0bac5b7027cb3a6bcea5f9c3b78"
     },
     {
       "path": "neutral-engine/crates/astro-provider-swiss/src/lib.rs",
-      "sha256": "9ece791b03873be26961674ed89bfa902ea83bf79ca263308c0f9b3195260ecd"
+      "sha256": "7af3dd4c7a392adbb302b3792a8086fd1af8336d2c07d8e498b47bfe1bcf70c4"
     },
     {
       "path": "neutral-engine/crates/astro-provider-swiss/tests/initialization.rs",
@@ -413,7 +425,7 @@
     },
     {
       "path": "schemas/calculate-from-local.schema.json",
-      "sha256": "f3961890dd81d41f38c889575371fe30fe89b6095e5e7f375a082ce8ebef3f5c"
+      "sha256": "dcabd5193e56d66a0a54d24d1d9c7563d84dff61257af4b52cbe194568681787"
     },
     {
       "path": "schemas/composite-request.schema.json",
@@ -469,11 +481,11 @@
     },
     {
       "path": "schemas/horary-request.schema.json",
-      "sha256": "d59c2afa1d0d3e54ad152e4e0afa82653bb8bad1276e9f3414b5d36dfa004b1d"
+      "sha256": "0b030f4eba8026cf8eebe85fbbeb6b0bf7afc2bbc466b2109ae0a69f5a46d259"
     },
     {
       "path": "schemas/horary-response.schema.json",
-      "sha256": "6f8148a0419e90261fdbbcc002eac1ecbd72c1bc83f5c9dd13f3e250f7d68e2d"
+      "sha256": "caa6ecc143601a489a64e0fa432cbcbc6643849254b46076c1b09853e84b77d5"
     },
     {
       "path": "schemas/natal-domains-request.schema.json",
@@ -529,11 +541,11 @@
     },
     {
       "path": "tests/services/horary-types.ts",
-      "sha256": "c5802f2a3f12d7b02eb14b8153ad7a466761eaa10700511e4b380935c5f61496"
+      "sha256": "a74b9bb42d9ebb369d01707393ec1ef4412f74839037c91cb44ba914eb1e8f2e"
     },
     {
       "path": "tests/services/horary.cjs",
-      "sha256": "6c314e1c2b8752e24605e7e36a4df3d2f857be18b7f79da53e49fc89f78e0bc1"
+      "sha256": "f2402139823e182b16d9538e334739391c0cbfa4c243b5db9f251c26d94c7d77"
     },
     {
       "path": "tests/services/payload-metadata.cjs",
@@ -563,6 +575,10 @@
     }
   ],
   "thirdPartyFiles": [
+    {
+      "path": "neutral-engine/crates/astro-provider-swiss/data/lilly-stars.txt",
+      "sha256": "a14452fa6970aac39c6cd46237b1c470b457cfbe0146cb2aed4a00700a676175"
+    },
     {
       "path": "neutral-engine/crates/astro-provider-swiss/data/seas_18.se1",
       "sha256": "a2cd8fc33807c78ca9a700c91c2e042258b12fc4796519e00781440b5ad8b2e2"
@@ -817,7 +833,7 @@
     },
     {
       "path": "third-party/rust/manifest.json",
-      "sha256": "a8f602de262b98c5d3907d57341fcdec65e40e3ebf7c056b140a2d75e8861842"
+      "sha256": "905a56756d792718a5dcea4016b86850bd273cfdc3b95c0258f3339b5f42bb20"
     },
     {
       "path": "third-party/rust/num-traits-0.2.19-LICENSE-APACHE",

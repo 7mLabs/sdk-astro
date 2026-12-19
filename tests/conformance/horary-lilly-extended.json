@@ -1,0 +1,11 @@
+{
+  "phase": "applying",
+  "firstFutureLimit": "boundary",
+  "gapDegrees": 4.452658,
+  "pairContacts": [],
+  "futureBoundaries": ["relativeStation", "station", "ingress"],
+  "chain": ["mercury", "moon", "mars", "jupiter"],
+  "hour": 13,
+  "hourRuler": "jupiter",
+  "starContact": ["mars", "algol", -5]
+}

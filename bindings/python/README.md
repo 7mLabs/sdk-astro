@@ -8,7 +8,7 @@ as its three development paths.
 ## Installation and platform support
 
 ```sh
-python -m pip install 'sevenmlabs-astrology==1.5.0'
+python -m pip install 'sevenmlabs-astrology==1.6.0'
 ```
 
 This release has wheels for **Python 3.10+ on macOS 11+ Apple Silicon
@@ -23,7 +23,7 @@ The wheel includes the native engine, timezone data, required ephemeris data,
 vector symbols and font outlines. No Rust compiler, runtime downloads, API key
 or external ephemeris installation is needed when using the supported wheel.
 
-Pass `operation: "horary"`, the question time and location, and `quesitedHouse` to `astro.calculate`. Use `astro.render_chart_svg(result)` to draw the chart. [Horary example and JSON contract](https://github.com/7mLabs/sdk-astro/blob/v1.5.0/docs/horary.en.md)
+Pass `operation: "horary"`, the question time and location, and `quesitedHouse` to `astro.calculate`. Use `astro.render_chart_svg(result)` to draw the chart. [Horary example and JSON contract](https://github.com/7mLabs/sdk-astro/blob/v1.6.0/docs/horary.en.md)
 
 The default `western-traditional-v1` reproduces the SDK’s fixed orbs and its search for exact lunar contacts before the next sign ingress, as used in 1.2.0–1.2.1. For the supported William Lilly indicators, select `lilly-1647-v1` when calculating the chart. The pair limit is half the sum of the two planetary orbs. The Moon test checks both a separating and an applying contact within orb at the question instant. [Formulas and worked example](https://github.com/7mLabs/sdk-astro/blob/main/README.en.md#horary) · [SDK release history](https://github.com/7mLabs/sdk-astro/blob/main/README.en.md#validation)
 
@@ -131,9 +131,9 @@ envelope. `get_capabilities()` describes the installed engine.
 
 ## Source, documentation and license
 
-This package uses version **1.5.0**. The matching project source snapshot
+This package uses version **1.6.0**. The matching project source snapshot
 and build instructions are bundled at
-`sevenmlabs_astrology/source/astro-sdk-1.5.0.tar.gz` inside the wheel.
+`sevenmlabs_astrology/source/astro-sdk-1.6.0.tar.gz` inside the wheel.
 The archive includes the Rust/C engine, Python wrapper, locked dependency
 declarations, embedded data, renderer assets, schemas, tests and dependency
 notices; it excludes credentials and local build outputs.
@@ -164,3 +164,5 @@ ABI and schemas are unchanged. Already published **1.1.2 wheels and their source
 snapshots remain unchanged**. See the [1.1.3 release record](https://github.com/7mLabs/sdk-astro/blob/main/docs/release-1.1.3.md) for evidence and scope.
 
 Davison is available from SDK 1.1.0 (`operation: "davison"`, `variant: "uncorrected"` or `"corrected"`) through the existing calculation entry point. Existing 1.0.x request shapes remain supported. [Davison contract](https://github.com/7mLabs/sdk-astro/blob/v1.2.0/docs/davison.md).
+
+For the [1.6.0 Lilly calculation evidence](https://github.com/7mLabs/sdk-astro/blob/v1.6.0/docs/release-1.6.0.md), set `ruleset` to `lilly-1647-v1` and enable `lillyAnalysis.extended`. Supply a pair and scan window in `lillyAnalysis.timeline` for contact chains and timing.

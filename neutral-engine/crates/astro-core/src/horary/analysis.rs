@@ -1,12 +1,15 @@
 //! Optional, bounded evidence for a pair chosen by the caller.
 use super::*;
 use crate::events::ScanResult;
+mod review;
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
 pub(super) struct Options {
     #[serde(default)]
     pub accidental_dignities: bool,
+    #[serde(default)]
+    pub extended: bool,
     #[serde(default, deserialize_with = "natal::present")]
     pub timeline: Option<Query>,
 }
@@ -22,7 +25,7 @@ pub(super) struct Query {
 }
 impl Options {
     pub fn validate(&self, lilly: bool) -> Result<(), String> {
-        if !lilly || (!self.accidental_dignities && self.timeline.is_none()) {
+        if !lilly || (!self.extended && !self.accidental_dignities && self.timeline.is_none()) {
             return Err("lillyAnalysis requires Lilly and at least one enabled analysis".into());
         }
         if let Some(q) = &self.timeline {
@@ -48,9 +51,7 @@ pub fn accidentals(chart: &Value) -> Value {
         .unwrap()
         .iter()
         .map(|p| {
-            let house = p["nextCuspWithinFiveDegrees"]["houseNumber"]
-                .as_u64()
-                .unwrap_or_else(|| p["house"].as_u64().unwrap());
+            let house = effective_house(p);
             let points = match house {
                 1 | 10 => 5,
                 4 | 7 | 11 => 4,
@@ -93,7 +94,7 @@ fn involves(e: &Value, id: &str) -> bool {
 fn pair(e: &Value, a: &str, b: &str) -> bool {
     involves(e, a) && involves(e, b)
 }
-fn position<'a>(chart: &'a Value, id: &str) -> &'a Value {
+pub(super) fn position<'a>(chart: &'a Value, id: &str) -> &'a Value {
     chart["placements"]
         .as_array()
         .unwrap()
@@ -113,6 +114,7 @@ struct Sky<'a> {
 }
 
 struct Leg<'a> {
+    gap: f64,
     angle: f64,
     applying: bool,
     exact_now: bool,
@@ -174,6 +176,7 @@ impl<'a> Sky<'a> {
         let boundary =
             first.filter(|e| !exact_now && !stationary && e["type"] != "planetaryAspect");
         Some(Leg {
+            gap: delta.abs(),
             angle,
             applying,
             exact_now,
@@ -334,6 +337,7 @@ pub fn timeline(
     chart: &Value,
     evidence: &Value,
     scan: ScanResult,
+    extended: bool,
 ) -> Result<Value, String> {
     let [a, b] = &q.body_ids;
     let sky = Sky {
@@ -358,15 +362,17 @@ pub fn timeline(
         .flat_map(|f| f["eventIds"].as_array().unwrap())
         .filter_map(Value::as_str)
         .collect();
-    let events:Vec<_>=scan.events.iter().filter(|e|involves(e,a)||involves(e,b)||evidence_ids.contains(e["id"].as_str().unwrap())).map(|e|{
+    let events:Vec<_>=scan.events.iter().filter(|e|extended||involves(e,a)||involves(e,b)||evidence_ids.contains(e["id"].as_str().unwrap())).map(|e|{
         json!({"id":e["id"],"type":e["type"],"bodyIds":e["bodyIds"],"utc":e["utc"],"julianDayUt1":e["julianDayUt1"],
             "phase":if time(e)<now-TIE{"history"}else if time(e)>now+TIE{"future"}else{"atQuestion"},"details":e["details"]})
     }).collect();
-    Ok(
-        json!({"bodyIds":q.body_ids,"window":scan.period,"questionJulianDayUt1":now,"status":status,
+    let mut result = json!({"bodyIds":q.body_ids,"window":scan.period,"questionJulianDayUt1":now,"status":status,
         "angleAtQuestion":primary.as_ref().map(|l|l.angle),"segmentEventId":primary.as_ref().and_then(|l|l.contact.or(l.boundary)).map(|e|&e["id"]),
-        "events":events,"mechanisms":findings}),
-    )
+        "events":events,"mechanisms":findings});
+    if extended {
+        result["review"] = review::trace(&sky, a, b, &primary);
+    }
+    Ok(result)
 }
 
 #[cfg(test)]

@@ -2830,6 +2830,9 @@
                 }
               },
               "additionalProperties": false
+            },
+            "extended": {
+              "type": "boolean"
             }
           },
           "anyOf": [
@@ -2847,6 +2850,16 @@
               ],
               "properties": {
                 "accidentalDignities": {
+                  "const": true
+                }
+              }
+            },
+            {
+              "required": [
+                "extended"
+              ],
+              "properties": {
+                "extended": {
                   "const": true
                 }
               }
